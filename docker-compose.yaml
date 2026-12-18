@@ -1,5 +1,6 @@
 services:
   latex:
+    image: texlive/texlive:latest
     # コンテナ名
     container_name: texlive
     # Dockerfileへのパス
@@ -7,7 +8,6 @@ services:
       context: .
     volumes:
       - ./:/workdir
-      - ~/.vscode-server:/root/.vscode-server
     command: ["bash"]
     stdin_open: true
     tty: true
