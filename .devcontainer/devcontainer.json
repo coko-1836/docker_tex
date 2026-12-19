@@ -1,0 +1,47 @@
+{
+  "name": "texlive",
+  // ビルドせず指定イメージをプルして起動する
+  "image": "texlive/texlive:latest",
+  // container_name 相当
+  "runArgs": [
+    "--name",
+    "texlive"
+  ],
+  // volumes: ./:/workspace 相当（Dev Containers の標準マウント先）
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  // working_dir: /workspace 相当
+  "workspaceFolder": "/workspace",
+  // command: ["bash"] / stdin_open: true / tty: true 相当
+  "overrideCommand": true,
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "James-Yu.latex-workshop"
+      ],
+      "settings": {
+        "latex-workshop.latex.autoBuild.run": "onSave",
+        
+        "latex-workshop.latex.tools": [
+          {
+            "name": "latexmk (lualatex)",
+            "command": "latexmk",
+            "args": [
+              "-synctex=1",
+              "-interaction=nonstopmode",
+              "-file-line-error",
+              "-lualatex",
+              "%DOC%"
+            ]
+          }
+        ],
+        "latex-workshop.latex.recipes": [
+          {
+            "name":"latexmk (lualatex)",
+            "tools":["latexmk (lualatex)"]
+          }
+        ],
+        "latex-workshop.latex.recipe.default": "latexmk (lualatex)",
+      }
+    }
+  }
+}
