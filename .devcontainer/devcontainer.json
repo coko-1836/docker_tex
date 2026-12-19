@@ -2,11 +2,6 @@
   "name": "texlive",
   // ビルドせず指定イメージをプルして起動する
   "image": "texlive/texlive:latest",
-  // container_name 相当
-  "runArgs": [
-    "--name",
-    "texlive"
-  ],
   // volumes: ./:/workspace 相当（Dev Containers の標準マウント先）
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   // working_dir: /workspace 相当
@@ -40,7 +35,7 @@
             "tools":["latexmk (lualatex)"]
           }
         ],
-        "latex-workshop.latex.recipe.default": "latexmk (lualatex)",
+        "latex-workshop.latex.recipe.default": "latexmk (lualatex)"
       }
     }
   }

@@ -21,3 +21,4 @@ Follow the instructions on the [Docker website](https://docs.docker.com/get-dock
 3. 左下の`><`アイコンをクリックして、"Reopen in Container"を選択する(初回起動時は10分くらいかかります)
 4. `.tex`ファイルを開いて編集する。
 5. 変更を保存すると、自動的にLaTeXがコンパイルされます。
+## Known Issues
